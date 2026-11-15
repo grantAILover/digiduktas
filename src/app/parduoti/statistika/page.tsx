@@ -200,8 +200,8 @@ export default async function StatistikaPage() {
       )}
 
       <p className="mt-8 text-xs text-muted">
-        Uždarbis — suma, kuri tenka jums, atskaičius platformos komisiją. Išmokas
-        į banko sąskaitą tvarko Stripe.
+        Uždarbis — pirkėjų sumokėta suma (prieš Stripe mokestį). Išmokas į banko
+        sąskaitą tvarko Stripe.
       </p>
     </div>
   );

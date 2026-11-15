@@ -1,6 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Operatoriaus (svetainės valdytojo) duomenys — vienoje vietoje.
-// Užpildykite laužtinius [ ] laukus savo tikrais duomenimis.
+// Pardavėjo (svetainės valdytojo) duomenys — vienoje vietoje.
 // Šiuos duomenis naudoja visi 3 teisiniai dokumentai.
 // ─────────────────────────────────────────────────────────────
 export const OPERATOR = {
@@ -11,15 +10,13 @@ export const OPERATOR = {
   // Individuali veikla:
   legalName: "Grantas Liaudanskas",
   activityNo: "1547835",
-  // (nebūtina) veiklos adresas korespondencijai:
-  address: "[adresas, jei norite nurodyti]",
 
   // Kontaktai — laikinai asmeninis paštas (kol nesukurta info@digiduktas.lt dėžutė).
   email: "grantas626@gmail.com",
 
-  // Komisija (%)
-  commissionPct: 10,
+  // Per kiek darbo dienų susisiekiame po diegimo anketos
+  installContactDays: 3,
 } as const;
 
 // Paskutinio atnaujinimo data (rodoma dokumentų viršuje).
-export const LEGAL_UPDATED = "2026 m. spalio 1 d.";
+export const LEGAL_UPDATED = "2026 m. lapkričio 9 d.";

@@ -1,198 +1,148 @@
 import { OPERATOR } from "@/lib/legal";
-import { BONUS_EUR, BONUS_SALES, BONUS_SELLERS, FOUNDING_LIMIT, FOUNDING_UNTIL_LABEL } from "@/lib/founding";
 import { LegalPage, Section, Bullets } from "@/components/legal";
 
 export const metadata = {
-  title: "Naudojimosi taisyklės",
-  description: "digiduktas naudojimosi taisyklės pirkėjams ir pardavėjams.",
+  title: "Pirkimo ir naudojimosi taisyklės",
+  description: "digiduktas DI pluginų pirkimo, diegimo ir naudojimosi sąlygos.",
 };
+
+const mail = (
+  <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>
+    {OPERATOR.email}
+  </a>
+);
 
 export default function TaisyklesPage() {
   return (
     <LegalPage
-      title="Naudojimosi taisyklės"
+      title="Pirkimo ir naudojimosi taisyklės"
       intro={
         <>
-          Šios taisyklės nustato naudojimosi {OPERATOR.brand} ({OPERATOR.site})
-          svetaine sąlygas. Kurdami paskyrą ar naudodamiesi svetaine, sutinkate su
-          šiomis taisyklėmis. Prašome atidžiai perskaityti.
+          Šios taisyklės nustato {OPERATOR.brand} ({OPERATOR.site}) DI pluginų pirkimo, diegimo ir
+          naudojimosi sąlygas. Pirkdami ar naudodamiesi svetaine, sutinkate su šiomis taisyklėmis.
         </>
       }
     >
-      <Section n={1} title="Sąvokos">
-        <Bullets
-          items={[
-            <><strong>Svetainė</strong> — {OPERATOR.site} ir joje teikiamos paslaugos.</>,
-            <><strong>Operatorius</strong> — {OPERATOR.legalName}, individualios veiklos pažyma Nr. {OPERATOR.activityNo}.</>,
-            <><strong>Pardavėjas</strong> — naudotojas, keliantis ir parduodantis skaitmeninius produktus.</>,
-            <><strong>Pirkėjas</strong> — naudotojas, įsigyjantis produktus.</>,
-            <><strong>Produktas</strong> — skaitmeninis turinys (šablonai, presetai, e-knygos, kursai ir kt.).</>,
-          ]}
-        />
-      </Section>
-
-      <Section n={2} title="Operatoriaus vaidmuo">
+      <Section n={1} title="Pardavėjas">
         <p>
-          Svetainė yra <strong>turgus (platforma)</strong>, jungianti pirkėjus ir
-          pardavėjus. Operatorius nėra produktų autorius ar pardavėjas (išskyrus
-          atvejus, kai aiškiai nurodyta kitaip). Pirkimo–pardavimo sutartis
-          sudaroma tarp pirkėjo ir pardavėjo. Operatorius užtikrina platformos
-          veikimą, apmokėjimų surinkimą ir produktų pristatymą.
+          Pluginus kuria, parduoda ir diegimo paslaugas teikia {OPERATOR.legalName}, individualios
+          veiklos pažyma Nr. {OPERATOR.activityNo} (toliau — Pardavėjas). Kontaktai: {mail}.
         </p>
       </Section>
 
-      <Section n={3} title="Paskyra">
+      <Section n={2} title="Sąvokos">
         <Bullets
           items={[
-            "Naudotis svetaine gali ne jaunesni nei 18 metų asmenys arba juridiniai asmenys.",
-            "Registruodamiesi pateikite teisingus duomenis ir juos atnaujinkite.",
-            "Atsakote už savo prisijungimo duomenų saugumą ir veiksmus savo paskyroje.",
-            "Operatorius turi teisę sustabdyti ar panaikinti paskyrą, pažeidus šias taisykles.",
+            <><strong>Pluginas</strong> — Pardavėjo sukurtas skaitmeninis turinys (failai ir instrukcijos), papildantis Claude dirbtinio intelekto programą.</>,
+            <><strong>Pirkėjas</strong> — asmuo, įsigyjantis pluginą ar paslaugą.</>,
+            <><strong>„Pats įsidiegiu“</strong> — pluginas su diegimo instrukcija; įsidiegiate patys.</>,
+            <><strong>„Su įdiegimu“</strong> — pluginas ir diegimo paslauga: Pardavėjas nuotoliniu būdu įdiegia ir pritaiko pluginą.</>,
+            <><strong>Komplektas</strong> — keli pluginai, sujungti ir pritaikyti Pirkėjo poreikiams pagal atskirą pasiūlymą.</>,
           ]}
         />
       </Section>
 
-      <Section n={4} title="Pardavėjo įsipareigojimai">
+      <Section n={3} title="Būtinos sąlygos">
         <Bullets
           items={[
-            "Parduoti tik savo sukurtus arba turimas teises parduoti produktus.",
-            "Prieš įkeliant produktą patvirtinti, kad turinys yra savo sukurtas arba turima teisė jį parduoti, ir kad pardavėjui yra 18 metų (patvirtinimo laikas išsaugomas).",
-            "Nekelti turinio, pažeidžiančio autorių teises, prekių ženklus ar įstatymus.",
-            "Pateikti teisingą produkto aprašymą; produktas turi atitikti aprašymą.",
-            "Įkelti veikiantį failą ir užtikrinti jo prieinamumą pirkėjui.",
-            "Prijungti išmokas (Stripe) ir pateikti reikiamus tapatybės duomenis.",
-            "Vykdyti mokestines prievoles už gautas pajamas.",
+            <>Pluginui veikti reikalinga <strong>mokama Claude paskyra</strong> (Pro arba aukštesnė), kurią Pirkėjas įsigyja ir apmoka pats Anthropic svetainėje. Claude paskyra į plugino kainą neįeina.</>,
+            "Konkretaus plugino reikalavimai (kompiuteris, programos ir pan.) nurodomi jo puslapyje. Prieš pirkdami įsitikinkite, kad juos atitinkate.",
+            "Claude yra trečiosios šalies (Anthropic) paslauga. Pardavėjas neatsako už jos veikimą, pakeitimus, kainas ar sutrikimus.",
+            "Pirkti gali ne jaunesni nei 18 metų asmenys.",
           ]}
         />
+      </Section>
+
+      <Section n={4} title="Kainos ir apmokėjimas">
+        <Bullets
+          items={[
+            "Kainos nurodytos eurais ir yra galutinės.",
+            "Apmokėjimus saugiai apdoroja Stripe. Pardavėjas mokėjimo kortelių duomenų negauna ir nesaugo.",
+            "Apmokėjus Pirkėjas gauna patvirtinimą el. paštu.",
+            "Komplekto kaina nustatoma individualiame pasiūlyme; apmokama pagal Pardavėjo atsiųstą mokėjimo nuorodą ar sąskaitą.",
+          ]}
+        />
+      </Section>
+
+      <Section n={5} title="Pristatymas">
+        <Bullets
+          items={[
+            <>Plugino failai ir diegimo instrukcija pateikiami <strong>iškart po apmokėjimo</strong> skiltyje „Mano pirkiniai“.</>,
+            <>Pirkus „Su įdiegimu“, Pirkėjas „Mano pirkiniai“ skiltyje užpildo diegimo anketą. Pardavėjas susisiekia per {OPERATOR.installContactDays} darbo dienas ir suderina nuotolinio prisijungimo laiką.</>,
+            "Diegimo metu Pirkėjas pats suteikia nuotolinę prieigą (pvz. per nuotolinės prieigos programą ar ekrano bendrinimą) ir pats įveda savo slaptažodžius. Pardavėjas slaptažodžių neprašo ir nesaugo.",
+            "Diegimo paslauga laikoma suteikta, kai pluginas įdiegtas ir patikrinta, kad jis veikia Pirkėjo kompiuteryje.",
+          ]}
+        />
+      </Section>
+
+      <Section n={6} title="Atnaujinimai ir pagalba">
+        <Bullets
+          items={[
+            "Visi plugino atnaujinimai Pirkėjui nemokami, kol pluginas palaikomas. Nauja versija pasiekiama „Mano pirkiniai“ skiltyje.",
+            "Jei Pardavėjas nuspręstų pluginą nustoti palaikyti, apie tai praneš svetainėje; jau įsigyta versija lieka Pirkėjui.",
+            <>Klausimus dėl diegimo ar veikimo siųskite {mail}.</>,
+          ]}
+        />
+      </Section>
+
+      <Section n={7} title="Licencija">
+        <Bullets
+          items={[
+            "Pirkdami gaunate neišimtinę, neperleidžiamą teisę naudoti pluginą savo ir savo veiklos reikmėms.",
+            "Pluginą galite keisti ir pritaikyti savo reikmėms.",
+            "Draudžiama pluginą perparduoti, platinti, viešai skelbti ar perduoti kitiems asmenims.",
+            "Autorių teisės į pluginus priklauso Pardavėjui.",
+          ]}
+        />
+      </Section>
+
+      <Section n={8} title="Atsisakymas ir grąžinimai">
         <p>
-          Pardavėjas suteikia operatoriui neišimtinę licenciją rodyti produkto
-          medžiagą (pavadinimą, aprašymą, viršelį) svetainėje ir rinkodaros
-          tikslais. Produkto autorių teisės lieka pardavėjui.
+          Atsisakymo teisė ir pinigų grąžinimas aprašyti{" "}
+          <a className="text-brand hover:underline" href="/grazinimai">Grąžinimų tvarkoje</a>.
         </p>
       </Section>
 
-      <Section n={5} title="Draudžiamas turinys">
-        <p>Draudžiama kelti ir parduoti, be kita ko:</p>
+      <Section n={9} title="Atsakomybė">
         <Bullets
           items={[
-            "svetimą ar be leidimo platinamą turinį (autorių teisių pažeidimai);",
-            "vadovėlių, pratybų ar kitų leidinių kopijas (pvz. nuskenuotus puslapius);",
-            "oficialiai skelbiamų egzaminų užduočių kopijas, pateikiamas kaip savo kūrinys (savi sprendimai ir paaiškinimai — leidžiami);",
-            "kenkėjišką programinę įrangą ar apgaulingą turinį;",
-            "neteisėtą, įžeidžiantį, smurtinį ar pornografinį turinį;",
-            "asmens duomenis be teisėto pagrindo;",
-            "produktus, klaidinančius pirkėją dėl turinio ar vertės.",
+            <>Pluginai naudoja dirbtinį intelektą, todėl jų rezultatuose gali pasitaikyti klaidų. <strong>Pirkėjas pats patikrina rezultatus</strong> (pvz. suvestus duomenis, sumas, siunčiamus laiškus) prieš juos naudodamas.</>,
+            "Pluginai nėra buhalterinė, mokesčių ar teisinė konsultacija ir nepakeičia specialisto.",
+            "Pardavėjas neatsako už sprendimus, priimtus remiantis plugino rezultatais be patikrinimo, ir už netiesioginius nuostolius, kiek tai leidžia teisės aktai.",
+            "Pardavėjo atsakomybė neviršija už konkretų pluginą ar paslaugą sumokėtos sumos.",
+            "Šios nuostatos neriboja vartotojų teisių, kurias garantuoja imperatyvūs teisės aktai.",
           ]}
         />
       </Section>
 
-      <Section n={6} title="Moderacija">
-        <p>
-          Nauji produktai gali būti tikrinami prieš paskelbimą. Patvirtintiems
-          („Verified“) pardavėjams produktai gali būti skelbiami iš karto.
-          Operatorius turi teisę atsisakyti skelbti, sustabdyti arba pašalinti
-          produktą, pažeidžiantį taisykles.
-        </p>
-      </Section>
-
-      <Section n={7} id="pazeidimai" title="Pranešimai apie pažeidimus ir turinio pašalinimas">
-        <p>
-          Jei manote, kad produktas pažeidžia jūsų autorių teises ar kitaip pažeidžia šias
-          taisykles, praneškite mums. Pranešti gali bet kas — ir paskyros neturintys asmenys.
-        </p>
-        <p className="font-medium text-ink">Kaip pranešti</p>
+      <Section n={10} title="Paskyra">
         <Bullets
           items={[
-            <>produkto puslapyje paspauskite <strong>„Pranešti apie produktą“</strong> (reikia prisijungti), arba</>,
-            <>
-              rašykite{" "}
-              <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>.
-            </>,
-          ]}
-        />
-        <p>Pranešime nurodykite:</p>
-        <Bullets
-          items={[
-            "nuorodą į produktą;",
-            "kas pažeidžiama (pvz. jūsų kūrinys ir kur jis paskelbtas);",
-            "įrodymą, kad teisės priklauso jums (jei taikoma);",
-            "savo vardą ir kontaktus;",
-            "patvirtinimą, kad pateikta informacija teisinga.",
-          ]}
-        />
-        <p className="font-medium text-ink">Kas vyksta toliau</p>
-        <Bullets
-          items={[
-            "Pranešimą peržiūrime per 3 darbo dienas.",
-            "Jei pažeidimas akivaizdus, produktas iš karto sustabdomas (nebematomas turguje), kol pranešimas nagrinėjamas.",
-            "Pardavėjas informuojamas apie pranešimą ir sprendimo priežastis; jis gali pateikti paaiškinimą ar prieštaravimą.",
-            "Patvirtinus pažeidimą produktas pašalinamas, o pirkėjams pinigai grąžinami pagal Grąžinimų tvarką.",
-            "Pakartotinai taisykles pažeidžiančių pardavėjų paskyros sustabdomos arba panaikinamos.",
-          ]}
-        />
-        <p>Apie priimtą sprendimą informuojame ir pranešusį asmenį, ir pardavėją.</p>
-      </Section>
-
-      <Section n={8} title="Kainos, apmokėjimai ir komisija">
-        <Bullets
-          items={[
-            "Kainas nustato pardavėjas; jos nurodomos eurais.",
-            "Apmokėjimus apdoroja Stripe. Operatorius nesaugo kortelių duomenų.",
-            <>Nuo kiekvieno pardavimo operatorius taiko {OPERATOR.commissionPct}% komisiją; likusi suma pervedama pardavėjui.</>,
-            <>
-              Pirmiesiems {FOUNDING_LIMIT} pardavėjų (vieta rezervuojama užsiregistravus kaip pardavėjui arba
-              patvirtinus pardavėjo paraišką) komisija netaikoma iki {FOUNDING_UNTIL_LABEL}
-            </>,
-            <>
-              Pirmiesiems {BONUS_SELLERS} iš jų, pardavusiems savo produktus {BONUS_SALES} skirtingiems
-              pirkėjams, operatorius vieną kartą išmoka {BONUS_EUR} € bonusą. Nustačius piktnaudžiavimą (pvz.
-              pirkimus iš savo ar susijusių paskyrų) bonusas neišmokamas.
-            </>,
-            "Išmokos pardavėjui vykdomos per Stripe į jo nurodytą sąskaitą.",
+            "Registruodamiesi pateikite teisingus duomenis ir saugokite prisijungimo duomenis.",
+            "Pardavėjas gali sustabdyti paskyrą, jei pažeidžiamos šios taisyklės (pvz. pluginas platinamas kitiems).",
           ]}
         />
       </Section>
 
-      <Section n={9} title="Produktų pristatymas">
+      <Section n={11} title="Asmens duomenys">
         <p>
-          Po sėkmingo apmokėjimo pirkėjas įgyja teisę atsisiųsti produktą per
-          savo paskyrą (skiltis „Mano pirkiniai“) apsaugota nuoroda. Atsisiuntimo
-          nuoroda gali būti laikina saugumo sumetimais.
+          Kaip tvarkome jūsų duomenis, aprašyta{" "}
+          <a className="text-brand hover:underline" href="/privatumas">Privatumo politikoje</a>.
         </p>
       </Section>
 
-      <Section n={10} title="Grąžinimai">
+      <Section n={12} title="Ginčai ir taikoma teisė">
         <p>
-          Kadangi parduodamas skaitmeninis turinys, grąžinimams taikoma atskira{" "}
-          <a className="text-brand hover:underline" href="/grazinimai">Grąžinimų tvarka</a>.
-        </p>
-      </Section>
-
-      <Section n={11} title="Atsakomybės ribojimas">
-        <p>
-          Svetainė teikiama „tokia, kokia yra“. Operatorius neatsako už pardavėjų
-          įkeltų produktų kokybę, teisėtumą ar tinkamumą konkrečiam tikslui, taip
-          pat už netiesioginius nuostolius, kiek tai leidžia teisės aktai.
-          Operatoriaus atsakomybė bet kuriuo atveju neviršija konkretaus sandorio
-          sumos. Ši nuostata neriboja vartotojų teisių, garantuojamų imperatyvių
-          teisės aktų.
-        </p>
-      </Section>
-
-      <Section n={12} title="Taikoma teisė">
-        <p>
-          Taisyklėms taikoma Lietuvos Respublikos teisė. Ginčai sprendžiami
-          derybomis, o nepavykus — Lietuvos Respublikos teismuose. Vartotojai taip
-          pat gali kreiptis į Valstybinę vartotojų teisių apsaugos tarnybą
-          (vvtat.lt) ar naudotis EGS platforma.
+          Taikoma Lietuvos Respublikos teisė. Ginčus pirmiausia stengiamės išspręsti derybomis — rašykite{" "}
+          {mail}. Vartotojas taip pat gali kreiptis į Valstybinę vartotojų teisių apsaugos tarnybą
+          (vvtat.lt) arba į Lietuvos Respublikos teismus.
         </p>
       </Section>
 
       <Section n={13} title="Pakeitimai">
         <p>
-          Operatorius gali keisti šias taisykles. Apie pakeitimus pranešama
-          svetainėje. Toliau naudodamiesi svetaine, sutinkate su atnaujinta
-          versija.
+          Pardavėjas gali keisti šias taisykles. Pirkimui taikoma pirkimo metu galiojusi versija.
+          Aktuali versija visada skelbiama šiame puslapyje.
         </p>
       </Section>
     </LegalPage>

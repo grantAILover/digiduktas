@@ -23,6 +23,18 @@ type Entry = {
 const entries: Entry[] = [
   {
     status: "done",
+    date: "2026-11-09",
+    title: "Diegimo anketa ir komplekto užklausos",
+    desc: "Pirkus „Su įdiegimu“, „Mano pirkiniai“ skiltyje užpildote trumpą anketą — susisiekiame ir suderiname laiką. Reikia kelių pluginų kartu? Pagrindiniame puslapyje aprašykite, ką norite automatizuoti, ir gausite pasiūlymą. Prie pluginų — reikalavimai, demo ir diegimo instrukcija pirkėjams.",
+  },
+  {
+    status: "done",
+    date: "2026-11-04",
+    title: "digiduktas tampa DI pluginų parduotuve",
+    desc: "Vietoj turgaus — mūsų pačių kuriami DI pluginai, kurie atlieka rankų darbą už jus. Kiekvieną pluginą galite įsidiegti patys arba užsisakyti su įdiegimu ir pritaikymu. Atnaujintos taisyklės, privatumo politika ir grąžinimų tvarka.",
+  },
+  {
+    status: "done",
     date: "2026-09-30",
     title: "Patikimesni pirkimai",
     desc: "Pirkinys pasiekia jus net jei mokėjimo patvirtinimas vėluoja, o grąžinus pinigus užsakymas sutvarkomas automatiškai. Prieš apmokėdami aiškiai matote, kad skaitmeniniam turiniui 14 dienų atsisakymo teisė netaikoma.",
@@ -128,18 +140,13 @@ const entries: Entry[] = [
 const planned: Entry[] = [
   {
     status: "planned",
-    title: "Pardavimo pranešimai pardavėjui",
-    desc: "El. laiškas pardavėjui, kai kas nors nuperka jo produktą.",
+    title: "Daugiau pluginų",
+    desc: "Nauji pluginai kitiems pasikartojantiems darbams — pagal tai, ko labiausiai prašote.",
   },
   {
     status: "planned",
-    title: "Nuolaidų kodai",
-    desc: "Galimybė pardavėjams kurti akcijas ir nuolaidų kodus.",
-  },
-  {
-    status: "planned",
-    title: "Sklandesni vaizdo kursai",
-    desc: "Vaizdo įrašai su automatiškai prisitaikančia kokybe — sklandus žiūrėjimas ir lėtesniu internetu.",
+    title: "Pranešimai apie naujas versijas",
+    desc: "El. laiškas, kai jūsų įsigytas pluginas atnaujinamas.",
   },
 ];
 
@@ -231,17 +238,17 @@ export default function NaujienosPage() {
           ))}
         </ul>
         <p className="mt-5 text-xs text-muted">
-          Turite pasiūlymą, ko trūksta? Parašykite — kuriame pagal kūrėjų
-          poreikius.
+          Turite pasiūlymą, kokį darbą automatizuoti? Parašykite — kuriame pagal
+          jūsų poreikius.
         </p>
       </section>
 
       <div className="mt-12 text-center">
         <Link
-          href="/parduoti"
+          href="/#pluginai"
           className="inline-block rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-dark"
         >
-          Pradėti parduoti
+          Peržiūrėti pluginus
         </Link>
       </div>
     </div>

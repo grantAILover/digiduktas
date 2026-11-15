@@ -3,8 +3,14 @@ import { LegalPage, Section, Bullets } from "@/components/legal";
 
 export const metadata = {
   title: "Grąžinimų tvarka",
-  description: "digiduktas grąžinimų ir pinigų grąžinimo sąlygos skaitmeniniams produktams.",
+  description: "digiduktas DI pluginų ir diegimo paslaugos atsisakymo bei pinigų grąžinimo sąlygos.",
 };
+
+const mail = (
+  <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>
+    {OPERATOR.email}
+  </a>
+);
 
 export default function GrazinimaiPage() {
   return (
@@ -12,86 +18,67 @@ export default function GrazinimaiPage() {
       title="Grąžinimų tvarka"
       intro={
         <>
-          Ši tvarka paaiškina, kada ir kaip galima susigrąžinti pinigus už {OPERATOR.site}{" "}
-          įsigytus skaitmeninius produktus. Prašome perskaityti prieš pirkdami.
+          Ši tvarka paaiškina, kada galite atsisakyti pirkinio ir susigrąžinti pinigus už {OPERATOR.site}{" "}
+          įsigytus pluginus ir diegimo paslaugą. Prašome perskaityti prieš pirkdami.
         </>
       }
     >
-      <Section n={1} title="Skaitmeninio turinio ypatumas">
+      <Section n={1} title="Pluginas (skaitmeninis turinys)">
         <p>
-          Svetainėje parduodamas skaitmeninis turinys (atsisiunčiami failai),
-          kuris pristatomas iš karto po apmokėjimo. Pagal Lietuvos Respublikos
-          civilinį kodeksą ir ES vartotojų teisių direktyvą,{" "}
+          Plugino failai pateikiami iškart po apmokėjimo. Pagal Lietuvos Respublikos civilinį kodeksą,{" "}
           <strong>
-            14 dienų atsisakymo teisė netaikoma skaitmeniniam turiniui, kuris buvo
-            pradėtas teikti (atsisiųstas) gavus išankstinį jūsų sutikimą ir
-            patvirtinimą, kad taip prarandate atsisakymo teisę
+            14 dienų atsisakymo teisė netaikoma skaitmeniniam turiniui, kuris pradėtas teikti gavus
+            išankstinį jūsų sutikimą ir patvirtinimą, kad taip prarandate atsisakymo teisę
           </strong>
-          . Tokį sutikimą aiškiai patvirtinate prieš apmokėdami, pažymėdami atitinkamą
-          laukelį, o patvirtinimą gaunate el. paštu kartu su pirkimo informacija.
+          . Šį sutikimą patvirtinate prieš apmokėdami, pažymėdami atitinkamą laukelį.
         </p>
       </Section>
 
-      <Section n={2} title="Kada pinigus grąžiname">
-        <p>
-          Nepaisant to, siekiame sąžiningumo. Pinigus galime grąžinti (visiškai
-          arba iš dalies), jei:
-        </p>
+      <Section n={2} title="Diegimo paslauga („Su įdiegimu“)">
         <Bullets
           items={[
-            "produktas iš esmės neatitinka aprašymo;",
-            "failas sugadintas, neatsidaro arba jo nepavyksta atsisiųsti dėl techninės klaidos;",
-            "produktas neveikia taip, kaip nurodyta, ir pardavėjas problemos neišsprendžia;",
-            "produktas yra svetimas / pažeidžia autorių teises (sukčiavimas).",
+            "Paslaugai taikoma 14 dienų atsisakymo teisė nuo pirkimo dienos.",
+            "Pirkdami patvirtinate, kad paslauga būtų pradėta teikti iškart. Visiškai suteikus paslaugą (pluginas įdiegtas ir veikia), atsisakymo teisė baigiasi.",
+            <>Jei atsisakote, kol diegimas dar neatliktas, grąžiname <strong>diegimo dalį</strong> — skirtumą tarp „Su įdiegimu“ ir „Pats įsidiegiu“ kainų. Plugino failai jau būna pateikti, todėl jų kaina negrąžinama (žr. 1 punktą).</>,
+            "Jei atsisakote, kai paslauga jau suteikta iš dalies, grąžiname neatliktos dalies kainą.",
           ]}
         />
       </Section>
 
-      <Section n={3} title="Kada pinigų negrąžiname">
+      <Section n={3} title="Jei pluginas neveikia">
+        <p>
+          Jei pluginas neveikia taip, kaip aprašyta, nors atitinkate jo puslapyje nurodytus reikalavimus:
+        </p>
         <Bullets
           items={[
-            "produktas atitinka aprašymą, bet tiesiog jums nepatiko ar netiko;",
-            "persigalvojote jau atsisiuntę veikiantį failą;",
-            "neturite tinkamos programinės įrangos produktui atidaryti (jei reikalavimai buvo nurodyti);",
-            "problema kyla dėl netinkamo naudojimo.",
+            "pirmiausia padėsime — pataisysime pluginą arba padėsime jį paleisti (gali prireikti ekrano nuotraukų ar trumpo nuotolinio prisijungimo);",
+            "jei problemos nepavyksta išspręsti per protingą laiką, grąžinsime pinigus.",
           ]}
         />
       </Section>
 
-      <Section n={4} title="Kaip pateikti prašymą">
-        <p>
-          Pastebėję problemą, kreipkitės per 14 dienų nuo pirkimo:
-        </p>
+      <Section n={4} title="Kada pinigų negrąžiname">
         <Bullets
           items={[
-            <>naudokite mygtuką <strong>„Pranešti“</strong> produkto puslapyje, arba</>,
-            <>rašykite <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a> nurodydami pirkimo datą, produktą ir problemą (pageidautina su ekrano nuotrauka).</>,
+            "pluginas veikia, kaip aprašyta, bet persigalvojote ar jis jums nebereikalingas;",
+            "neturite mokamos Claude paskyros ar neatitinkate kitų nurodytų reikalavimų;",
+            "problema kyla dėl Claude (Anthropic) paslaugos sutrikimų ar pakeitimų, kurių Pardavėjas negali pataisyti;",
+            "pluginas buvo pakeistas ar naudojamas ne pagal instrukciją.",
           ]}
         />
       </Section>
 
-      <Section n={5} title="Nagrinėjimas ir grąžinimas">
+      <Section n={5} title="Kaip kreiptis">
         <p>
-          Prašymą išnagrinėjame per protingą terminą (paprastai iki 14 dienų).
-          Patenkinus prašymą, pinigai grąžinami tuo pačiu mokėjimo būdu, kuriuo
-          buvo apmokėta, per Stripe. Grąžinus pinigus, teisė naudoti produktą
-          panaikinama.
+          Rašykite {mail} — nurodykite pirkimo datą, pluginą ir problemą (pageidautina su ekrano nuotrauka).
+          Atsakome per 3 darbo dienas.
         </p>
       </Section>
 
-      <Section n={6} title="Pardavėjų ir platformos vaidmuo">
+      <Section n={6} title="Pinigų grąžinimas">
         <p>
-          Kadangi {OPERATOR.brand} yra turgus, sprendimai dėl grąžinimų priimami
-          bendradarbiaujant su pardavėju. Operatorius tarpininkauja ginčuose ir
-          gali priimti galutinį sprendimą, siekdamas sąžiningo rezultato bei
-          apsaugoti nuo sukčiavimo.
-        </p>
-      </Section>
-
-      <Section n={7} title="Kontaktai">
-        <p>
-          Visais klausimais dėl grąžinimų:{" "}
-          <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>.
+          Pinigai grąžinami tuo pačiu mokėjimo būdu per Stripe, ne vėliau kaip per 14 dienų nuo sprendimo.
+          Grąžinus visą sumą, prieiga prie plugino „Mano pirkiniai“ skiltyje panaikinama.
         </p>
       </Section>
     </LegalPage>

@@ -6,125 +6,132 @@ export const metadata = {
   description: "Kaip digiduktas renka, naudoja ir saugo jūsų asmens duomenis.",
 };
 
+const mail = (
+  <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>
+    {OPERATOR.email}
+  </a>
+);
+
 export default function PrivatumasPage() {
   return (
     <LegalPage
       title="Privatumo politika"
       intro={
         <>
-          Ši privatumo politika paaiškina, kaip {OPERATOR.brand} ({OPERATOR.site})
-          renka, naudoja ir saugo jūsų asmens duomenis, kai naudojatės mūsų
-          svetaine. Gerbiame jūsų privatumą ir tvarkome duomenis pagal Bendrąjį
-          duomenų apsaugos reglamentą (BDAR) ir Lietuvos Respublikos teisės aktus.
+          Ši politika paaiškina, kaip {OPERATOR.brand} ({OPERATOR.site}) renka, naudoja ir saugo jūsų
+          asmens duomenis. Duomenis tvarkome pagal Bendrąjį duomenų apsaugos reglamentą (BDAR) ir
+          Lietuvos Respublikos teisės aktus.
         </>
       }
     >
       <Section n={1} title="Duomenų valdytojas">
-        <p>
-          Svetainę valdo ir jūsų asmens duomenis tvarko:
-        </p>
         <Bullets
           items={[
-            <>Vardas: {OPERATOR.legalName}</>,
-            <>Individualios veiklos pažymos Nr.: {OPERATOR.activityNo}</>,
-            <>El. paštas: <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a></>,
+            <>{OPERATOR.legalName}, individualios veiklos pažyma Nr. {OPERATOR.activityNo}</>,
+            <>El. paštas: {mail}</>,
           ]}
         />
-        <p>Visais klausimais dėl asmens duomenų galite kreiptis nurodytu el. paštu.</p>
       </Section>
 
       <Section n={2} title="Kokius duomenis renkame">
-        <p>Priklausomai nuo to, kaip naudojatės svetaine, galime tvarkyti:</p>
         <Bullets
           items={[
-            <><strong>Paskyros duomenys:</strong> el. paštas, vardas (slapyvardis), profilio nuotrauka, aprašymas.</>,
-            <><strong>Laukiančiųjų sąrašas:</strong> el. paštas, ar norite pirkti ar parduoti; pardavėjams — kas esate (mokytojas, korepetitorius, abiturientas), ką norėtumėte parduoti ir kontaktas (Instagram ar telefonas), kad galėtume asmeniškai susisiekti; iš kur atėjote (nuorodos žymė ar pakvietimo kodas).</>,
-            <><strong>Pardavėjo duomenys:</strong> paraiškos informacija, tapatybės ir banko duomenys (juos tvarko Stripe — žr. 4 skyrių).</>,
-            <><strong>Pirkimų duomenys:</strong> įsigyti produktai, sumos, sandorių istorija.</>,
-            <><strong>Turinys:</strong> jūsų įkelti produktai, aprašymai, atsiliepimai, pranešimai.</>,
-            <><strong>Techniniai duomenys:</strong> IP adresas, naršyklės tipas, apytikslė statistika apie naudojimąsi svetaine.</>,
+            <><strong>Paskyra:</strong> el. paštas, vardas, profilio nuotrauka (jei įkelsite).</>,
+            <><strong>Pirkimai:</strong> įsigyti pluginai, pasirinktas variantas, suma, data. Mokėjimo kortelės duomenis tvarko Stripe — mes jų negauname.</>,
+            <><strong>Diegimo anketa</strong> (pirkus „Su įdiegimu“): telefonas, patogus laikas, kompiuterio tipas, naudojamos programos ir pastabos.</>,
+            <><strong>Komplekto užklausa:</strong> vardas, el. paštas, telefonas (jei nurodysite), dominantys pluginai ir užklausos tekstas.</>,
+            <><strong>Atsiliepimai</strong>, kuriuos paliekate apie pluginus.</>,
+            <><strong>Techniniai duomenys:</strong> IP adresas, naršyklės tipas, anoniminė lankomumo statistika.</>,
           ]}
         />
       </Section>
 
-      <Section n={3} title="Kokiu tikslu ir pagrindu tvarkome">
+      <Section n={3} title="Duomenys diegimo metu">
         <Bullets
           items={[
-            <><strong>Sutarties vykdymas:</strong> paskyros administravimas, pirkimų ir pardavimų vykdymas, produktų pristatymas.</>,
+            "Diegiant nuotoliniu būdu, jūsų leidimu matome jūsų ekraną. Jame gali matytis jūsų dokumentai, sąskaitos, banko išrašai ar el. laiškai.",
+            "Šių duomenų nekopijuojame, nesaugome ir nenaudojame jokiu kitu tikslu — tik pluginui įdiegti ir patikrinti.",
+            "Slaptažodžius įvedate patys; mes jų neprašome ir nesaugome.",
+            "Prisijungimą galite bet kada nutraukti.",
+          ]}
+        />
+      </Section>
+
+      <Section n={4} title="Duomenys, kuriuos tvarko pluginas">
+        <p>
+          Pluginas veikia jūsų kompiuteryje ir jūsų Claude paskyroje. Duomenys, kuriuos juo apdorojate
+          (pvz. sąskaitos ar banko išrašai), keliauja tarp jūsų kompiuterio ir jūsų pasirinkto paslaugų
+          teikėjo (Anthropic) — <strong>mes jų negauname</strong>. Šiems duomenims taikoma Anthropic
+          privatumo politika ir jūsų su juo sudaryta sutartis.
+        </p>
+      </Section>
+
+      <Section n={5} title="Kokiu tikslu ir pagrindu tvarkome">
+        <Bullets
+          items={[
+            <><strong>Sutarties vykdymas:</strong> paskyra, pirkimų vykdymas, failų pateikimas, diegimas, pagalba.</>,
+            <><strong>Ikisutartiniai veiksmai:</strong> atsakymas į komplekto užklausą ir pasiūlymo parengimas.</>,
             <><strong>Teisinė prievolė:</strong> apskaitos ir mokesčių reikalavimai.</>,
-            <><strong>Teisėtas interesas:</strong> svetainės saugumas, sukčiavimo prevencija, paslaugos gerinimas.</>,
-            <><strong>Sutikimas:</strong> jei registruojatės į naujienlaiškį ar laukiančiųjų sąrašą — sutikimą galite atšaukti bet kada.</>,
+            <><strong>Teisėtas interesas:</strong> svetainės saugumas, apsauga nuo šlamšto ir sukčiavimo.</>,
           ]}
         />
       </Section>
 
-      <Section n={4} title="Duomenų tvarkytojai (paslaugų teikėjai)">
-        <p>
-          Patikimų paslaugų teikėjų padedami užtikriname svetainės veikimą. Jie
-          tvarko duomenis mūsų vardu ir tik reikalinga apimtimi:
-        </p>
+      <Section n={6} title="Paslaugų teikėjai">
+        <p>Duomenis mūsų vardu ir tik reikalinga apimtimi tvarko:</p>
         <Bullets
           items={[
-            <><strong>Stripe</strong> (Airija/JAV) — mokėjimų apdorojimas ir pardavėjų tapatybės bei banko duomenų tvarkymas.</>,
-            <><strong>Supabase</strong> — duomenų bazės ir failų saugojimas.</>,
+            <><strong>Stripe</strong> — mokėjimų apdorojimas.</>,
+            <><strong>Supabase</strong> — duomenų bazė ir failų saugojimas.</>,
             <><strong>Vercel</strong> — svetainės talpinimas ir anoniminė lankomumo statistika.</>,
-            <><strong>Resend</strong> — el. laiškų (pvz. pirkimo patvirtinimų) siuntimas.</>,
+            <><strong>Resend</strong> — el. laiškų siuntimas.</>,
+            <><strong>Nuotolinės prieigos programa</strong> (pvz. AnyDesk ar ekrano bendrinimo įrankis) — tik diegimo metu.</>,
           ]}
         />
         <p>
-          Kai duomenys perduodami už ES/EEE ribų, tai vyksta taikant tinkamas
-          apsaugos priemones (pvz. standartines sutarčių sąlygas).
+          Kai duomenys perduodami už ES/EEE ribų, taikomos tinkamos apsaugos priemonės (pvz. standartinės
+          sutarčių sąlygos).
         </p>
       </Section>
 
-      <Section n={5} title="Kiek laiko saugome">
-        <p>
-          Duomenis saugome tol, kol turite aktyvią paskyrą, ir po jos uždarymo
-          tiek, kiek reikia teisinėms prievolėms (pvz. apskaitos dokumentus —
-          įstatymų nustatytą laikotarpį). Nebereikalingus duomenis saugiai
-          ištriname.
-        </p>
+      <Section n={7} title="Kiek laiko saugome">
+        <Bullets
+          items={[
+            "Paskyros duomenis — kol turite paskyrą.",
+            "Pirkimų duomenis — tiek, kiek reikalauja apskaitos teisės aktai.",
+            "Diegimo anketą — kol suteikiama paslauga ir dar 2 metus galimiems klausimams ar pretenzijoms.",
+            "Komplekto užklausą — 1 metus, jei sutartis nesudaroma.",
+          ]}
+        />
       </Section>
 
-      <Section n={6} title="Jūsų teisės">
-        <p>Pagal BDAR turite teisę:</p>
+      <Section n={8} title="Jūsų teisės">
+        <p>Turite teisę:</p>
         <Bullets
           items={[
             "susipažinti su savo duomenimis;",
-            "reikalauti ištaisyti netikslius duomenis;",
-            "reikalauti ištrinti duomenis („teisė būti pamirštam“);",
-            "apriboti ar nesutikti su duomenų tvarkymu;",
-            "gauti savo duomenis perkeliamu formatu;",
-            "atšaukti duotą sutikimą.",
+            "reikalauti juos ištaisyti ar ištrinti;",
+            "apriboti duomenų tvarkymą ar nesutikti su juo;",
+            "gauti savo duomenis perkeliamu formatu.",
           ]}
         />
         <p>
-          Norėdami pasinaudoti teisėmis, rašykite{" "}
-          <a className="text-brand hover:underline" href={`mailto:${OPERATOR.email}`}>{OPERATOR.email}</a>.
-          Taip pat turite teisę pateikti skundą Valstybinei duomenų apsaugos
-          inspekcijai (VDAI, ada.lt).
+          Rašykite {mail}. Taip pat galite pateikti skundą Valstybinei duomenų apsaugos inspekcijai
+          (vdai.lrv.lt).
         </p>
       </Section>
 
-      <Section n={7} title="Slapukai">
+      <Section n={9} title="Slapukai">
         <p>
-          Naudojame tik slapukus, būtinus prisijungimui ir svetainės veikimui —
-          jiems sutikimo nereikia. Reklaminių, sekimo ar trečiųjų šalių slapukų
-          nenaudojame. Lankomumą skaičiuojame anonimiškai ir be slapukų.
-        </p>
-        <p>
-          Iš kur atėjote (nuorodos žymė ar pakvietimo kodas), nustatome tik iš
-          atidarytos nuorodos tuo metu, kai registruojatės — naršyklėje to
-          nesaugome. Peržiūrėdami PDF, paskutinis puslapis įsimenamas jūsų
-          naršyklėje, kad galėtumėte tęsti, kur baigėte.
+          Naudojame tik slapukus, būtinus prisijungimui ir svetainės veikimui — jiems sutikimo nereikia.
+          Reklaminių ir sekimo slapukų nenaudojame. Lankomumą skaičiuojame anonimiškai, be slapukų.
+          Peržiūrint PDF, paskutinis puslapis įsimenamas jūsų naršyklėje, kad galėtumėte tęsti.
         </p>
       </Section>
 
-      <Section n={8} title="Pakeitimai">
+      <Section n={10} title="Pakeitimai">
         <p>
-          Šią politiką galime atnaujinti. Apie esminius pakeitimus pranešime
-          svetainėje arba el. paštu. Aktuali versija visada skelbiama šiame
-          puslapyje.
+          Šią politiką galime atnaujinti. Aktuali versija visada skelbiama šiame puslapyje.
         </p>
       </Section>
     </LegalPage>
