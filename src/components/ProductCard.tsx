@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LedgerCover } from "./LedgerPreview";
 
 export function eur(cents: number) {
   return (cents / 100).toFixed(2).replace(".", ",") + " €";
@@ -41,33 +42,24 @@ export default function ProductCard({ p }: { p: ProductCardData }) {
   return (
     <Link
       href={`/produktas/${p.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-all hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-ink/20"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-brand-soft">
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-line">
         {isNew(p.created_at) && (
-          <span className="absolute left-2 top-2 z-10 rounded-md bg-brand px-2 py-0.5 text-[10px] font-semibold text-on-brand">
+          <span className="absolute left-3 top-3 z-10 rounded-md border border-line bg-surface px-2 py-0.5 text-xs text-muted">
             Naujas
           </span>
         )}
         {p.cover_image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={p.cover_image_url}
-            alt={p.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform group-hover:scale-105"
-          />
+          <img src={p.cover_image_url} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
         ) : (
-          <div className="grid h-full place-items-center">
-            <CoverPlaceholder />
-          </div>
+          <LedgerCover />
         )}
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-2 text-sm font-semibold">{p.title}</h3>
-        <p className="mt-auto pt-3 text-base font-bold text-brand">
-          {eur(p.price_cents)}
-        </p>
+        <h3 className="line-clamp-2 text-sm font-medium">{p.title}</h3>
+        <p className="mt-auto pt-3 font-mono text-sm tabular-nums">{eur(p.price_cents)}</p>
       </div>
     </Link>
   );

@@ -210,7 +210,7 @@ export default function NaujienosPage() {
       <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-dark">
         Kuriama viešai
       </span>
-      <h1 className="mt-4 text-3xl font-bold tracking-tight">Naujienos</h1>
+      <h1 className="mt-4 text-3xl font-medium tracking-tight">Naujienos</h1>
       <p className="mt-3 text-muted">
         digiduktas kuriamas atvirai. Čia skaidriai matote, kas jau veikia, kas
         kuriama šiuo metu ir kas planuojama toliau.

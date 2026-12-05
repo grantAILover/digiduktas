@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { CoverPlaceholder } from "./ProductCard";
+import { LedgerPanel } from "./LedgerPreview";
 
 export default function ProductGallery({
   images,
@@ -39,8 +39,8 @@ export default function ProductGallery({
 
   if (count === 0) {
     return (
-      <div className="grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border border-line bg-brand-soft">
-        <CoverPlaceholder />
+      <div className="aspect-[4/3] overflow-hidden rounded-xl border border-line">
+        <LedgerPanel />
       </div>
     );
   }
@@ -50,7 +50,7 @@ export default function ProductGallery({
   return (
     <div>
       {/* Pagrindinis paveikslėlis */}
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-brand-soft">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-canvas">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={current}

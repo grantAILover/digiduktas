@@ -60,7 +60,7 @@ export default async function PirkiniaiPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight">Mano pirkiniai</h1>
+      <h1 className="text-2xl font-medium tracking-tight">Mano pirkiniai</h1>
 
       {sp?.pirkta === "1" && (
         <div className="mt-4 rounded-lg border border-success/30 bg-success-soft px-4 py-3 text-sm text-success">

@@ -96,7 +96,7 @@ export default async function StatistikaPage() {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Statistika</h1>
+          <h1 className="text-2xl font-medium tracking-tight">Statistika</h1>
           <p className="mt-1 text-sm text-muted">Jūsų pardavimų apžvalga.</p>
         </div>
         <Link
@@ -148,7 +148,7 @@ export default async function StatistikaPage() {
                     </span>
                     <div className="flex w-full flex-1 items-end">
                       <div
-                        className="w-full rounded-t-md bg-brand transition-all"
+                        className="w-full rounded-t-md bg-brand"
                         style={{ height: Math.max(b.earned > 0 ? 4 : 0, h) }}
                       />
                     </div>

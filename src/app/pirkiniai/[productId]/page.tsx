@@ -23,7 +23,7 @@ export default async function PirkinysPage({ params }: PageProps<"/pirkiniai/[pr
     if (access.status === 404) notFound();
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">Nėra prieigos</h1>
+        <h1 className="text-2xl font-medium tracking-tight">Nėra prieigos</h1>
         <p className="mt-3 text-muted">Šį pluginą galite atidaryti tik jį nusipirkę.</p>
         <Link
           href="/pirkiniai"
@@ -69,7 +69,7 @@ export default async function PirkinysPage({ params }: PageProps<"/pirkiniai/[pr
       <Link href={back.href} className="text-sm text-muted hover:text-ink">
         ← {back.label}
       </Link>
-      <h1 className="mt-3 text-2xl font-bold tracking-tight">{product.title}</h1>
+      <h1 className="mt-3 text-2xl font-medium tracking-tight">{product.title}</h1>
 
       {role !== "buyer" && (
         <p className="mt-3 rounded-lg border border-line bg-brand-soft px-4 py-2.5 text-sm text-brand-dark">

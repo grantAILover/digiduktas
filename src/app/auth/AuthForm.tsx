@@ -25,7 +25,7 @@ export default function AuthForm({
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-16 sm:py-24">
-      <h1 className="text-center text-2xl font-bold tracking-tight">
+      <h1 className="text-center text-2xl font-medium tracking-tight">
         {isRegister ? "Sukurkite paskyrą" : "Prisijunkite"}
       </h1>
       <p className="mt-2 text-center text-sm text-muted">

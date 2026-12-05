@@ -136,7 +136,7 @@ export default async function ProduktasPage({
 
         {/* Info */}
         <div className="flex flex-col">
-          <h1 className="text-2xl font-bold tracking-tight">{p.title}</h1>
+          <h1 className="text-[28px] font-medium leading-tight tracking-tight">{p.title}</h1>
 
           {reviewCount > 0 && (
             <p className="mt-1 text-sm text-brand">
@@ -147,8 +147,8 @@ export default async function ProduktasPage({
             </p>
           )}
 
-          <p className="mt-6 text-3xl font-bold text-brand">
-            {p.install_price_cents !== null && <span className="text-base font-semibold">nuo </span>}
+          <p className="mt-6 font-mono text-[28px] font-medium tabular-nums">
+            {p.install_price_cents !== null && <span className="font-sans text-base text-muted">nuo </span>}
             {eur(p.price_cents)}
           </p>
 
@@ -157,7 +157,7 @@ export default async function ProduktasPage({
               href={p.demo_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 w-fit rounded-lg border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-brand hover:text-brand"
+              className="mt-3 w-fit rounded-lg border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-ink/20"
             >
               Žiūrėti demo ↗
             </a>
@@ -165,7 +165,7 @@ export default async function ProduktasPage({
 
           {p.requirements && (
             <div className="mt-4 rounded-lg border border-line bg-surface px-4 py-3 text-sm">
-              <p className="font-semibold">Reikalavimai</p>
+              <p className="font-medium">Reikalavimai</p>
               <ul className="mt-1 list-disc pl-5 text-muted">
                 {String(p.requirements)
                   .split("\n")
@@ -217,7 +217,7 @@ export default async function ProduktasPage({
 
           {p.description && (
             <div className="mt-8 border-t border-line pt-6">
-              <h2 className="text-sm font-semibold">Aprašymas</h2>
+              <h2 className="text-sm font-medium">Aprašymas</h2>
               <p className="mt-2 whitespace-pre-line text-sm text-muted">
                 {p.description}
               </p>
@@ -228,7 +228,7 @@ export default async function ProduktasPage({
 
       {/* Atsiliepimai */}
       <section className="mt-14 border-t border-line pt-8">
-        <h2 className="text-lg font-bold tracking-tight">
+        <h2 className="text-lg font-medium tracking-tight">
           Atsiliepimai{" "}
           {reviewCount > 0 && <span className="text-muted">({reviewCount})</span>}
         </h2>
@@ -267,7 +267,7 @@ export default async function ProduktasPage({
       {more.length > 0 && (
         <section className="mt-14 border-t border-line pt-8">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold tracking-tight">Kiti pluginai</h2>
+            <h2 className="text-lg font-medium tracking-tight">Kiti pluginai</h2>
             <Link href="/#pluginai" className="text-sm font-medium text-brand hover:text-brand-dark">
               Visi →
             </Link>

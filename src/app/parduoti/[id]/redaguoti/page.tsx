@@ -44,7 +44,7 @@ export default async function RedaguotiPage({
       <Link href="/parduoti" className="text-sm text-muted hover:text-ink">
         ← Atgal
       </Link>
-      <h1 className="mt-4 text-2xl font-bold tracking-tight">Redaguoti pluginą</h1>
+      <h1 className="mt-4 text-2xl font-medium tracking-tight">Redaguoti pluginą</h1>
       <EditProductForm
         product={{ ...product, install_guide: guide?.install_guide ?? null }}
         files={files ?? []}

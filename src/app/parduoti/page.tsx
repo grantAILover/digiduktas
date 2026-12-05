@@ -33,7 +33,7 @@ export default async function PluginuValdymasPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight">Pluginų valdymas</h1>
+        <h1 className="text-2xl font-medium tracking-tight">Pluginų valdymas</h1>
         <div className="flex items-center gap-2">
           <Link
             href="/parduoti/statistika"

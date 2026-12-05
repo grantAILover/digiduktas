@@ -13,7 +13,7 @@ export function LegalPage({
 }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
+      <h1 className="text-3xl font-medium tracking-tight">{title}</h1>
       <p className="mt-2 text-xs text-muted">Atnaujinta: {LEGAL_UPDATED}</p>
       {intro && <p className="mt-5 text-muted">{intro}</p>}
       <div className="mt-8 flex flex-col gap-8">{children}</div>
@@ -40,7 +40,7 @@ export function Section({
 }) {
   return (
     <section id={id} className="scroll-mt-24">
-      <h2 className="text-lg font-bold tracking-tight">
+      <h2 className="text-lg font-medium tracking-tight">
         {n}. {title}
       </h2>
       <div className="mt-3 flex flex-col gap-3 text-sm leading-relaxed text-muted">

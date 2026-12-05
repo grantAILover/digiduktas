@@ -25,7 +25,7 @@ export default async function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2 text-base font-bold tracking-tight sm:text-lg">
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-base font-medium tracking-tight sm:text-lg">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-on-brand">d</span>
           {/* Labai siauruose ekranuose (iki 359 px) — tik ikona, kad tilptų mygtukai */}
           <span className="hide-xs">

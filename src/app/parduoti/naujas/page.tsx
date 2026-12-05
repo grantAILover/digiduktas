@@ -13,7 +13,7 @@ export default async function NaujasPluginasPage() {
       <Link href="/parduoti" className="text-sm text-muted hover:text-ink">
         ← Atgal
       </Link>
-      <h1 className="mt-4 text-2xl font-bold tracking-tight">Naujas pluginas</h1>
+      <h1 className="mt-4 text-2xl font-medium tracking-tight">Naujas pluginas</h1>
       <p className="mt-2 text-sm text-muted">
         Įkelkite plugino failus, aprašymą ir kainą. Pluginas paskelbiamas iškart.
       </p>

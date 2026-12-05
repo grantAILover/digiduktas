@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import ProductCard, { type ProductCardData } from "@/components/ProductCard";
 import BundleForm from "@/components/BundleForm";
+import { LedgerHero } from "@/components/LedgerPreview";
 
 // Pluginų sąrašas visada aktualus (įkėlus naują — matosi iškart)
 export const dynamic = "force-dynamic";
@@ -19,31 +20,41 @@ export default async function Home() {
 
   return (
     <div>
-      {/* Aprašymas */}
+      {/* Aprašymas: tekstas kairėje, plugino rezultatas dešinėje */}
       <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-28">
-          <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-            Atsikratykite rankų darbo —{" "}
-            <span className="text-brand">leiskite DI tai padaryti už jus</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
-            DI pluginai, kurie atlieka pasikartojančius darbus: tvarko sąskaitas, sutikrina
-            banko išrašus ir dar daugiau. Įsidiekite patys arba leiskite mums viską įdiegti
-            ir pritaikyti jūsų poreikiams.
-          </p>
-          <a
-            href="#pluginai"
-            className="mt-8 inline-block rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-dark"
-          >
-            Peržiūrėti pluginus
-          </a>
-          <p className="mt-4 text-xs text-muted">Pluginams reikalinga mokama Claude paskyra.</p>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-16 lg:py-24">
+          <div>
+            <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[56px] lg:tracking-[-0.03em]">
+              Sąskaitos ir paketas buhalterei — be rankų darbo
+            </h1>
+            <p className="mt-6 max-w-[36rem] text-lg leading-7 text-muted">
+              DI pluginai smulkiam verslui. Buhalteris surenka sąskaitas iš Gmail, suveda jas į
+              Excel ir prieš terminą paruošia dokumentus buhalterei. Įsidiekite patys arba
+              užsisakykite su įdiegimu.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#pluginai"
+                className="inline-flex h-12 items-center rounded-lg bg-brand px-5 text-sm font-medium text-on-brand transition-colors hover:bg-brand-dark"
+              >
+                Peržiūrėti pluginus
+              </a>
+              <a
+                href="#komplektas"
+                className="inline-flex h-12 items-center rounded-lg border border-line bg-surface px-5 text-sm font-medium transition-colors hover:border-ink/20"
+              >
+                Gauti pasiūlymą
+              </a>
+            </div>
+            <p className="mt-4 text-xs text-muted">Reikalinga mokama Claude paskyra</p>
+          </div>
+          <LedgerHero />
         </div>
       </section>
 
       {/* Pluginai */}
-      <section id="pluginai" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-bold tracking-tight">Pluginai</h2>
+      <section id="pluginai" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
+        <h2 className="text-2xl font-medium tracking-tight">Pluginai</h2>
         {plugins.length === 0 ? (
           <div className="mt-6 rounded-xl border border-dashed border-line bg-surface p-12 text-center">
             <p className="font-medium">Pirmieji pluginai netrukus</p>
@@ -60,9 +71,9 @@ export default async function Home() {
 
       {/* Komplektas (3 lygis) */}
       <section id="komplektas" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight">Reikia kelių pluginų kartu?</h2>
+            <h2 className="text-2xl font-medium tracking-tight">Reikia kelių pluginų kartu?</h2>
             <p className="mt-3 text-muted">
               Sujungsime kelis pluginus, kad jie dirbtų kartu, ir pritaikysime juos būtent jūsų
               darbui. Aprašykite, ką norite automatizuoti — atsiųsime pasiūlymą ir kainą.

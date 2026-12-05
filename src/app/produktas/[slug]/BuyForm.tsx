@@ -51,8 +51,8 @@ export default function BuyForm({
               />
               <span className="flex-1">
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-sm font-semibold">{TIER_LABEL[t.tier]}</span>
-                  <span className="font-bold text-brand">{eur(t.price)}</span>
+                  <span className="text-sm font-medium">{TIER_LABEL[t.tier]}</span>
+                  <span className="font-mono text-sm tabular-nums">{eur(t.price)}</span>
                 </span>
                 <span className="mt-0.5 block text-xs text-muted">{TIER_HINT[t.tier]}</span>
               </span>
@@ -91,7 +91,7 @@ export default function BuyForm({
 
       <button
         type="submit"
-        className="mt-4 w-full rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-dark sm:w-auto"
+        className="mt-4 w-full rounded-lg bg-brand px-6 py-3 text-sm font-medium text-on-brand transition-colors hover:bg-brand-dark sm:w-auto"
       >
         Pirkti — {eur(price)}
       </button>

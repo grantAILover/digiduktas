@@ -19,7 +19,7 @@ export default async function NustatymaiPage() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
-      <h1 className="text-2xl font-bold tracking-tight">Nustatymai</h1>
+      <h1 className="text-2xl font-medium tracking-tight">Nustatymai</h1>
       <p className="mt-1 text-sm text-muted">
         Tavo profilis matomas pirkėjams produktų ir kūrėjo puslapiuose.
       </p>
