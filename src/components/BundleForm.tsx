@@ -6,8 +6,8 @@ import { submitBundleRequest, type BundleFormState } from "@/app/bundle-actions"
 const inputCls =
   "rounded-lg border border-line bg-canvas px-3 py-2 text-sm outline-none transition-colors focus:border-brand";
 
-// Komplekto (kelių pluginų kartu) užklausa
-export default function BundleForm({ plugins, defaultEmail }: { plugins: string[]; defaultEmail?: string }) {
+// Naujo plugino užsakymas: žmogus aprašo darbą, kurio dar nė vienas pluginas nedaro
+export default function BundleForm({ defaultEmail }: { defaultEmail?: string }) {
   const [state, action, pending] = useActionState<BundleFormState, FormData>(submitBundleRequest, null);
 
   if (state?.ok) {
@@ -36,23 +36,6 @@ export default function BundleForm({ plugins, defaultEmail }: { plugins: string[
         <input name="phone" type="tel" placeholder="+370 600 00000" className={inputCls} />
       </label>
 
-      {plugins.length > 0 && (
-        <fieldset className="sm:col-span-2">
-          <legend className="text-sm font-medium">Kurie pluginai domina? (nebūtina)</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {plugins.map((p) => (
-              <label
-                key={p}
-                className="flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-canvas px-3 py-1.5 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand-soft"
-              >
-                <input type="checkbox" name="plugins" value={p} className="h-4 w-4 accent-brand" />
-                {p}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
       <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
         Kokį darbą norite automatizuoti?
         <textarea
@@ -60,8 +43,8 @@ export default function BundleForm({ plugins, defaultEmail }: { plugins: string[
           required
           minLength={10}
           maxLength={2000}
-          rows={4}
-          placeholder="Pvz. kas mėnesį gaunu ~80 sąskaitų el. paštu, jas suvedu į Excel ir tikrinu su banko išrašu…"
+          rows={5}
+          placeholder="Pvz. kas savaitę iš Excel ranka perkeliu darbo valandas į sąskaitas klientams ir siunčiu jas el. paštu…"
           className={inputCls}
         />
       </label>

@@ -39,7 +39,7 @@ export default function PrivatumasPage() {
             <><strong>Paskyra:</strong> el. paštas, vardas, profilio nuotrauka (jei įkelsite).</>,
             <><strong>Pirkimai:</strong> įsigyti pluginai, pasirinktas variantas, suma, data. Mokėjimo kortelės duomenis tvarko Stripe — mes jų negauname.</>,
             <><strong>Diegimo anketa</strong> (pirkus „Su įdiegimu“): telefonas, patogus laikas, kompiuterio tipas, naudojamos programos ir pastabos.</>,
-            <><strong>Komplekto užklausa:</strong> vardas, el. paštas, telefonas (jei nurodysite), dominantys pluginai ir užklausos tekstas.</>,
+            <><strong>Naujo plugino užklausa:</strong> vardas, el. paštas, telefonas (jei nurodysite) ir užklausos tekstas.</>,
             <><strong>Atsiliepimai</strong>, kuriuos paliekate apie pluginus.</>,
             <><strong>Techniniai duomenys:</strong> IP adresas, naršyklės tipas, anoniminė lankomumo statistika.</>,
           ]}
@@ -70,7 +70,7 @@ export default function PrivatumasPage() {
         <Bullets
           items={[
             <><strong>Sutarties vykdymas:</strong> paskyra, pirkimų vykdymas, failų pateikimas, diegimas, pagalba.</>,
-            <><strong>Ikisutartiniai veiksmai:</strong> atsakymas į komplekto užklausą ir pasiūlymo parengimas.</>,
+            <><strong>Ikisutartiniai veiksmai:</strong> atsakymas į naujo plugino užklausą ir pasiūlymo parengimas.</>,
             <><strong>Teisinė prievolė:</strong> apskaitos ir mokesčių reikalavimai.</>,
             <><strong>Teisėtas interesas:</strong> svetainės saugumas, apsauga nuo šlamšto ir sukčiavimo.</>,
           ]}
@@ -100,7 +100,7 @@ export default function PrivatumasPage() {
             "Paskyros duomenis — kol turite paskyrą.",
             "Pirkimų duomenis — tiek, kiek reikalauja apskaitos teisės aktai.",
             "Diegimo anketą — kol suteikiama paslauga ir dar 2 metus galimiems klausimams ar pretenzijoms.",
-            "Komplekto užklausą — 1 metus, jei sutartis nesudaroma.",
+            "Naujo plugino užklausą — 1 metus, jei sutartis nesudaroma.",
           ]}
         />
       </Section>

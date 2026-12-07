@@ -37,7 +37,7 @@ export default function TaisyklesPage() {
             <><strong>Pirkėjas</strong> — asmuo, įsigyjantis pluginą ar paslaugą.</>,
             <><strong>„Pats įsidiegiu“</strong> — pluginas su diegimo instrukcija; įsidiegiate patys.</>,
             <><strong>„Su įdiegimu“</strong> — pluginas ir diegimo paslauga: Pardavėjas nuotoliniu būdu įdiegia ir pritaiko pluginą.</>,
-            <><strong>Komplektas</strong> — keli pluginai, sujungti ir pritaikyti Pirkėjo poreikiams pagal atskirą pasiūlymą.</>,
+            <><strong>Individualus pluginas</strong> — Pirkėjo užsakymu sukurtas ar pritaikytas pluginas pagal atskirą pasiūlymą.</>,
           ]}
         />
       </Section>
@@ -59,7 +59,7 @@ export default function TaisyklesPage() {
             "Kainos nurodytos eurais ir yra galutinės.",
             "Apmokėjimus saugiai apdoroja Stripe. Pardavėjas mokėjimo kortelių duomenų negauna ir nesaugo.",
             "Apmokėjus Pirkėjas gauna patvirtinimą el. paštu.",
-            "Komplekto kaina nustatoma individualiame pasiūlyme; apmokama pagal Pardavėjo atsiųstą mokėjimo nuorodą ar sąskaitą.",
+            "Individualaus plugino kaina nustatoma pasiūlyme; apmokama pagal Pardavėjo atsiųstą mokėjimo nuorodą ar sąskaitą.",
           ]}
         />
       </Section>

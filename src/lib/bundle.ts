@@ -1,4 +1,4 @@
-// Komplekto užklausos taisyklės. Be serverio importų — naudojama ir formoje.
+// Naujo plugino užklausos taisyklės. Be serverio importų — naudojama ir formoje.
 
 export type BundleStatus = "naujas" | "atsakyta" | "uzdaryta";
 

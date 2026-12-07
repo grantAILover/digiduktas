@@ -20,7 +20,7 @@ export async function setInstallStatus(formData: FormData) {
   revalidatePath("/pirkiniai");
 }
 
-// Komplekto užklausos būsena: nauja → atsakyta → uždaryta
+// Naujo plugino užklausos būsena: nauja → atsakyta → uždaryta
 export async function setBundleStatus(formData: FormData) {
   if (!(await requireAdmin())) return;
   const id = String(formData.get("id") ?? "");

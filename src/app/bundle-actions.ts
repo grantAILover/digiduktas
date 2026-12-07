@@ -10,7 +10,7 @@ export type BundleFormState = { ok?: boolean; error?: string } | null;
 /** Daugiausia tiek užklausų iš to paties el. pašto per valandą (apsauga nuo šlamšto). */
 const MAX_PER_HOUR = 3;
 
-// Komplekto užklausa — vieša forma pagrindiniame puslapyje
+// Naujo plugino užklausa — vieša forma pagrindiniame puslapyje
 export async function submitBundleRequest(
   _prev: BundleFormState,
   formData: FormData,

@@ -40,7 +40,7 @@ export default async function Home() {
                 Peržiūrėti pluginus
               </a>
               <a
-                href="#komplektas"
+                href="#naujas-pluginas"
                 className="inline-flex h-12 items-center rounded-lg border border-line bg-surface px-5 text-sm font-medium transition-colors hover:border-ink/20"
               >
                 Gauti pasiūlymą
@@ -69,17 +69,17 @@ export default async function Home() {
         )}
       </section>
 
-      {/* Komplektas (3 lygis) */}
-      <section id="komplektas" className="scroll-mt-16 border-t border-line">
+      {/* Naujo plugino užsakymas */}
+      <section id="naujas-pluginas" className="scroll-mt-16 border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="text-2xl font-medium tracking-tight">Reikia kelių pluginų kartu?</h2>
+            <h2 className="text-2xl font-medium tracking-tight">Nerandate reikiamo plugino?</h2>
             <p className="mt-3 text-muted">
-              Sujungsime kelis pluginus, kad jie dirbtų kartu, ir pritaikysime juos būtent jūsų
-              darbui. Aprašykite, ką norite automatizuoti — atsiųsime pasiūlymą ir kainą.
+              Aprašykite, kokį pasikartojantį darbą norite atiduoti DI — sukursime pluginą
+              būtent jam ir atsiųsime pasiūlymą su kaina.
             </p>
           </div>
-          <BundleForm plugins={plugins.map((p) => p.title)} defaultEmail={user?.email ?? undefined} />
+          <BundleForm defaultEmail={user?.email ?? undefined} />
         </div>
       </section>
     </div>

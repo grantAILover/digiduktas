@@ -55,7 +55,7 @@ export default async function AdminPage() {
     .sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
   const newInstalls = installs.filter((r) => r.status === "naujas").length;
 
-  // Komplekto užklausos: naujos viršuje
+  // Naujo plugino užklausos: naujos viršuje
   const { data: bundlesRaw } = await createAdminClient()
     .from("bundle_requests")
     .select("id, name, email, phone, plugins, message, status, created_at")
@@ -164,10 +164,10 @@ export default async function AdminPage() {
         )}
       </section>
 
-      {/* Komplekto užklausos (3 lygis) */}
+      {/* Naujo plugino užklausos */}
       <section id="uzklausos" className="mt-10 scroll-mt-20">
         <h2 className="text-lg font-semibold">
-          Komplekto užklausos{" "}
+          Naujo plugino užklausos{" "}
           <span className="text-muted">
             ({bundles.length}
             {newBundles > 0 && `, naujos: ${newBundles}`})

@@ -85,7 +85,7 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-// Pranešimas savininkui: nauja komplekto užklausa. Atsakyti — tiesiai klientui (replyTo). Nekritinis.
+// Pranešimas savininkui: nauja naujo plugino užklausa. Atsakyti — tiesiai klientui (replyTo). Nekritinis.
 export async function sendBundleRequestNotice(r: {
   name: string;
   email: string;
@@ -104,7 +104,7 @@ export async function sendBundleRequestNotice(r: {
 
   const html = `
   <div style="font-family:system-ui,-apple-system,Arial,sans-serif;max-width:520px;margin:0 auto;color:#1c1917">
-    <p style="font-size:16px;font-weight:600;margin:0 0 12px">Nauja komplekto užklausa</p>
+    <p style="font-size:16px;font-weight:600;margin:0 0 12px">Naujo plugino užklausa</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       ${row("Vardas", r.name)}
       ${row("El. paštas", r.email)}
@@ -122,7 +122,7 @@ export async function sendBundleRequestNotice(r: {
       from: FROM,
       to,
       replyTo: r.email,
-      subject: `Komplekto užklausa — ${r.name}`,
+      subject: `Naujo plugino užklausa — ${r.name}`,
       html,
     });
   } catch {
