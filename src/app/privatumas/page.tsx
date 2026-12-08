@@ -40,6 +40,7 @@ export default function PrivatumasPage() {
             <><strong>Pirkimai:</strong> įsigyti pluginai, pasirinktas variantas, suma, data. Mokėjimo kortelės duomenis tvarko Stripe — mes jų negauname.</>,
             <><strong>Diegimo anketa</strong> (pirkus „Su įdiegimu“): telefonas, patogus laikas, kompiuterio tipas, naudojamos programos ir pastabos.</>,
             <><strong>Naujo plugino užklausa:</strong> vardas, el. paštas, telefonas (jei nurodysite) ir užklausos tekstas.</>,
+            <><strong>UGC vaizdo įrašo užsakymas:</strong> vardas, el. paštas, telefonas (jei nurodysite), produkto aprašymas ir pavyzdinio vaizdo įrašo nuoroda (jei nurodysite).</>,
             <><strong>Atsiliepimai</strong>, kuriuos paliekate apie pluginus.</>,
             <><strong>Techniniai duomenys:</strong> IP adresas, naršyklės tipas, anoniminė lankomumo statistika.</>,
           ]}

@@ -12,6 +12,14 @@ export function isBundleStatus(v: unknown): v is BundleStatus {
   return v === "naujas" || v === "atsakyta" || v === "uzdaryta";
 }
 
+/** Užklausos rūšis: naujas pluginas arba UGC vaizdo įrašas. */
+export type RequestKind = "pluginas" | "ugc";
+
+export const REQUEST_KIND_LABEL: Record<RequestKind, string> = {
+  pluginas: "Naujas pluginas",
+  ugc: "UGC video",
+};
+
 export type BundleInput = {
   name: string;
   email: string;
@@ -22,19 +30,15 @@ export type BundleInput = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const clean = (v: unknown, max: number) => {
+export const clean = (v: unknown, max: number) => {
   const s = String(v ?? "").trim();
   return s ? s.slice(0, max) : null;
 };
 
-/**
- * Patikrina užklausą. `allowedPlugins` — šiuo metu paskelbtų pluginų pavadinimai
- * (pažymėti galima tik juos, kad į laišką nepatektų bet koks tekstas).
- */
-export function parseBundleForm(
-  fd: FormData,
-  allowedPlugins: string[],
-): { data?: BundleInput; error?: string; spam?: boolean } {
+export type Contact = { name: string; email: string; phone: string | null };
+
+/** Bendri kontaktų laukai (vardas, el. paštas, telefonas) ir botų spąstai. */
+export function parseContact(fd: FormData): { data?: Contact; error?: string; spam?: boolean } {
   // Botams skirtas paslėptas laukas — žmogus jo nemato ir nepildo
   if (String(fd.get("website") ?? "").trim()) return { spam: true };
 
@@ -52,6 +56,21 @@ export function parseBundleForm(
     }
     phone = phoneRaw.startsWith("+") ? `+${digits}` : digits;
   }
+
+  return { data: { name, email, phone } };
+}
+
+/**
+ * Patikrina užklausą. `allowedPlugins` — šiuo metu paskelbtų pluginų pavadinimai
+ * (pažymėti galima tik juos, kad į laišką nepatektų bet koks tekstas).
+ */
+export function parseBundleForm(
+  fd: FormData,
+  allowedPlugins: string[],
+): { data?: BundleInput; error?: string; spam?: boolean } {
+  const contact = parseContact(fd);
+  if (!contact.data) return { error: contact.error, spam: contact.spam };
+  const { name, email, phone } = contact.data;
 
   const allowed = new Set(allowedPlugins);
   const plugins = [...new Set(fd.getAll("plugins").map(String))].filter((p) => allowed.has(p));

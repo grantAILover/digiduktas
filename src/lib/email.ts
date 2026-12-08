@@ -85,18 +85,23 @@ export function escapeHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-// Pranešimas savininkui: nauja naujo plugino užklausa. Atsakyti — tiesiai klientui (replyTo). Nekritinis.
+// Pranešimas savininkui: nauja užklausa (naujas pluginas arba UGC video).
+// Atsakyti — tiesiai klientui (replyTo). Nekritinis.
 export async function sendBundleRequestNotice(r: {
   name: string;
   email: string;
   phone: string | null;
-  plugins: string[];
+  plugins?: string[];
   message: string;
+  kind?: "pluginas" | "ugc";
+  reference_url?: string | null;
 }) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.ADMIN_EMAIL || REPLY_TO;
   if (!key || !to) return;
 
+  const isUgc = r.kind === "ugc";
+  const title = isUgc ? "UGC vaizdo įrašo užsakymas" : "Naujo plugino užklausa";
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://digiduktas.lt";
   const row = (label: string, value: string | null) =>
     `<tr><td style="padding:6px 0;color:#78716c;vertical-align:top;width:140px">${label}</td>
@@ -104,13 +109,16 @@ export async function sendBundleRequestNotice(r: {
 
   const html = `
   <div style="font-family:system-ui,-apple-system,Arial,sans-serif;max-width:520px;margin:0 auto;color:#1c1917">
-    <p style="font-size:16px;font-weight:600;margin:0 0 12px">Naujo plugino užklausa</p>
+    <p style="font-size:16px;font-weight:600;margin:0 0 12px">${title}</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       ${row("Vardas", r.name)}
       ${row("El. paštas", r.email)}
       ${row("Telefonas", r.phone)}
-      ${row("Pluginai", r.plugins.join(", ") || null)}
-      ${row("Ką automatizuoti", r.message)}
+      ${
+        isUgc
+          ? row("Produktas", r.message) + row("Pavyzdinis video", r.reference_url ?? null)
+          : row("Pluginai", r.plugins?.join(", ") || null) + row("Ką automatizuoti", r.message)
+      }
     </table>
     <a href="${site}/admin#uzklausos" style="display:inline-block;margin-top:16px;background:#b5612c;color:#ffffff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px">
       Atidaryti admin
@@ -122,7 +130,7 @@ export async function sendBundleRequestNotice(r: {
       from: FROM,
       to,
       replyTo: r.email,
-      subject: `Naujo plugino užklausa — ${r.name}`,
+      subject: `${title} — ${r.name}`,
       html,
     });
   } catch {

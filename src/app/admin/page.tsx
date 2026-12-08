@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/require-admin";
 import { sourceOf, sellerTypeLabel } from "@/lib/sources";
 import { eur } from "@/components/ProductCard";
 import { INSTALL_STATUS_LABEL, OS_LABEL, type InstallOs, type InstallStatus } from "@/lib/install";
-import { BUNDLE_STATUS_LABEL, type BundleStatus } from "@/lib/bundle";
+import { BUNDLE_STATUS_LABEL, REQUEST_KIND_LABEL, type BundleStatus, type RequestKind } from "@/lib/bundle";
 import { setBundleStatus, setInstallStatus, setProductStatus } from "./actions";
 
 const STATUS_ORDER: Record<InstallStatus, number> = { naujas: 0, suderinta: 1, idiegta: 2 };
@@ -58,7 +58,7 @@ export default async function AdminPage() {
   // Naujo plugino užklausos: naujos viršuje
   const { data: bundlesRaw } = await createAdminClient()
     .from("bundle_requests")
-    .select("id, name, email, phone, plugins, message, status, created_at")
+    .select("id, name, email, phone, plugins, message, status, created_at, kind, reference_url")
     .order("created_at", { ascending: false });
   const BUNDLE_ORDER: Record<BundleStatus, number> = { naujas: 0, atsakyta: 1, uzdaryta: 2 };
   const bundles = (bundlesRaw ?? [])
@@ -167,7 +167,7 @@ export default async function AdminPage() {
       {/* Naujo plugino užklausos */}
       <section id="uzklausos" className="mt-10 scroll-mt-20">
         <h2 className="text-lg font-semibold">
-          Naujo plugino užklausos{" "}
+          Užklausos (pluginai ir UGC){" "}
           <span className="text-muted">
             ({bundles.length}
             {newBundles > 0 && `, naujos: ${newBundles}`})
@@ -180,7 +180,12 @@ export default async function AdminPage() {
             {bundles.map((b) => (
               <div key={b.id} className="rounded-xl border border-line bg-surface p-4 text-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold">{b.name}</span>
+                  <span className="font-semibold">
+                    {b.name}
+                    <span className="ml-2 rounded-md border border-line px-1.5 py-0.5 text-xs font-normal text-muted">
+                      {REQUEST_KIND_LABEL[(b.kind as RequestKind) ?? "pluginas"] ?? b.kind}
+                    </span>
+                  </span>
                   <span
                     className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
                       b.status === "naujas"
@@ -211,6 +216,19 @@ export default async function AdminPage() {
                   <p className="mt-1 text-muted">Pluginai: {b.plugins.join(", ")}</p>
                 )}
                 <p className="mt-2 whitespace-pre-line">{b.message}</p>
+                {b.reference_url && (
+                  <p className="mt-1">
+                    <span className="text-muted">Pavyzdinis video: </span>
+                    <a
+                      href={b.reference_url}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className="break-all text-brand hover:underline"
+                    >
+                      {b.reference_url}
+                    </a>
+                  </p>
+                )}
                 <div className="mt-3 flex flex-wrap gap-2">
                   {(["naujas", "atsakyta", "uzdaryta"] as BundleStatus[])
                     .filter((s) => s !== b.status)

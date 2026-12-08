@@ -16,7 +16,7 @@ vi.mock("@/lib/email", async (orig) => ({
   },
 }));
 
-import { submitBundleRequest } from "@/app/bundle-actions";
+import { submitBundleRequest, submitUgcRequest } from "@/app/bundle-actions";
 import { setBundleStatus } from "@/app/admin/actions";
 
 beforeEach(() => {
@@ -77,6 +77,34 @@ describe("Komplekto užklausa (vieša forma)", () => {
     for (let i = 0; i < 3; i++) expect((await submit()).ok).toBe(true);
     expect((await submit()).error).toMatch(/jau gavome/);
     expect(rows()).toHaveLength(3);
+  });
+});
+
+describe("UGC vaizdo įrašo užsakymas (vieša forma)", () => {
+  const ugc = async (fields?: Record<string, string>) =>
+    (await submitUgcRequest(null, form({ message: "Šaltos kavos puodelis su logotipu", ...fields })))!;
+
+  it("išsaugoma kaip kind=ugc su nuoroda, pranešimas ateina", async () => {
+    expect(await ugc({ reference_url: "https://www.tiktok.com/@x/video/1" })).toEqual({ ok: true });
+    expect(rows()[0]).toMatchObject({
+      kind: "ugc",
+      plugins: [],
+      reference_url: "https://www.tiktok.com/@x/video/1",
+    });
+    expect(h.notices[0]).toMatchObject({ kind: "ugc" });
+  });
+
+  it("nuoroda nebūtina; ne http(s) nuoroda atmetama", async () => {
+    expect(await ugc()).toEqual({ ok: true });
+    expect(rows()[0].reference_url).toBeNull();
+    expect((await ugc({ reference_url: "javascript:alert(1)" })).error).toMatch(/https/);
+    expect((await ugc({ reference_url: "ne nuoroda" })).error).toMatch(/https/);
+    expect(rows()).toHaveLength(1);
+  });
+
+  it("plugino užklausa pažymima kind=pluginas", async () => {
+    await submit();
+    expect(rows()[0].kind).toBe("pluginas");
   });
 });
 

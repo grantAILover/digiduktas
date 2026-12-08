@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import ProductCard, { type ProductCardData } from "@/components/ProductCard";
 import BundleForm from "@/components/BundleForm";
 import { LedgerHero } from "@/components/LedgerPreview";
+import UgcVideos from "@/components/UgcVideos";
 
 // Pluginų sąrašas visada aktualus (įkėlus naują — matosi iškart)
 export const dynamic = "force-dynamic";
@@ -52,36 +53,36 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Pluginai */}
+      {/* DI pluginai: pluginai kairėje, naujo plugino užklausa dešinėje */}
       <section id="pluginai" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6">
-        <h2 className="text-2xl font-medium tracking-tight">Pluginai</h2>
-        {plugins.length === 0 ? (
-          <div className="mt-6 rounded-xl border border-dashed border-line bg-surface p-12 text-center">
-            <p className="font-medium">Pirmieji pluginai netrukus</p>
-            <p className="mt-1 text-sm text-muted">Jau ruošiame — užsukite po kelių dienų.</p>
-          </div>
-        ) : (
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {plugins.map((p) => (
-              <ProductCard key={p.slug} p={p} />
-            ))}
-          </div>
-        )}
-      </section>
+        <h2 className="text-2xl font-medium tracking-tight">DI pluginai</h2>
+        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+          {plugins.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-line bg-surface p-12 text-center lg:self-start">
+              <p className="font-medium">Pirmieji pluginai netrukus</p>
+              <p className="mt-1 text-sm text-muted">Jau ruošiame — užsukite po kelių dienų.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-4 lg:self-start">
+              {plugins.map((p) => (
+                <ProductCard key={p.slug} p={p} />
+              ))}
+            </div>
+          )}
 
-      {/* Naujo plugino užsakymas */}
-      <section id="naujas-pluginas" className="scroll-mt-16 border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h2 className="text-2xl font-medium tracking-tight">Nerandate reikiamo plugino?</h2>
-            <p className="mt-3 text-muted">
+          <div id="naujas-pluginas" className="scroll-mt-20">
+            <h3 className="text-lg font-medium">Nerandate reikiamo plugino?</h3>
+            <p className="mb-4 mt-2 text-sm text-muted">
               Aprašykite, kokį pasikartojantį darbą norite atiduoti DI — sukursime pluginą
               būtent jam ir atsiųsime pasiūlymą su kaina.
             </p>
+            <BundleForm defaultEmail={user?.email ?? undefined} />
           </div>
-          <BundleForm defaultEmail={user?.email ?? undefined} />
         </div>
       </section>
+
+      {/* UGC vaizdo įrašai: pavyzdžiai kairėje, užsakymas dešinėje */}
+      <UgcVideos defaultEmail={user?.email ?? undefined} />
     </div>
   );
 }
