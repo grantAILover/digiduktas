@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = "https://digiduktas.lt";
-const TITLE = "digiduktas — DI pluginai, kurie atlieka rankų darbą už jus";
+const TITLE = "digiduktas — DI pluginai verslui ir UGC vaizdo įrašai";
 const DESCRIPTION =
-  "DI pluginai pasikartojantiems darbams: sąskaitų tvarkymas, banko išrašų sutikrinimas ir daugiau. Įsidiekite patys arba leiskite mums viską įdiegti ir pritaikyti.";
+  "DI pluginai, kurie perima pasikartojantį darbą smulkiame versle, ir UGC reklaminiai vaizdo įrašai su Jūsų produktu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,8 +33,11 @@ export const metadata: Metadata = {
     "dirbtinio intelekto pluginai",
     "Claude pluginai",
     "sąskaitų apdorojimas",
-    "banko išrašų sutikrinimas",
+    "paketas buhalterei",
     "darbo automatizavimas",
+    "UGC vaizdo įrašai",
+    "UGC video",
+    "reklaminiai vaizdo įrašai",
     "digiduktas",
   ],
   alternates: { canonical: "/" },

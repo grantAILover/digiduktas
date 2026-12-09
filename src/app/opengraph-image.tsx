@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "digiduktas — DI pluginai, kurie atlieka rankų darbą už jus";
+export const alt = "digiduktas — DI pluginai verslui ir UGC vaizdo įrašai";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -43,7 +43,7 @@ export default function Image() {
           <span style={{ color: "#d77d42" }}>duktas</span>
         </div>
         <div style={{ display: "flex", fontSize: 34, color: "#a3a7af", marginTop: 22 }}>
-          DI pluginai - leiskite DI dirbti
+          DI pluginai verslui ir UGC vaizdo irasai
         </div>
         <div
           style={{
