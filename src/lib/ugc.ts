@@ -15,7 +15,7 @@ export type UgcVideo = {
 };
 
 export const UGC_VIDEOS: UgcVideo[] = [
-  { src: "/ugc/pavyzdys-1.mp4", caption: "Produktas veikėjo rankose" },
+  { src: "/ugc/pavyzdys-1-v2.mp4", caption: "Produktas veikėjo rankose" },
 ];
 
 export type UgcInput = Contact & {
