@@ -67,7 +67,13 @@ export default function UgcForm({ defaultEmail }: { defaultEmail?: string }) {
       )}
 
       <div className="flex flex-col gap-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted">Duomenis naudosime tik atsakyti į jūsų užsakymą.</p>
+        <p className="text-xs text-muted">
+          Duomenis naudosime tik atsakyti į jūsų užsakymą. Sąlygos —{" "}
+          <a href="/taisykles#ugc-salygos" className="text-brand hover:underline">
+            taisyklių 8 skyrius
+          </a>
+          .
+        </p>
         <button
           type="submit"
           disabled={pending}

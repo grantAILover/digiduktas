@@ -11,15 +11,15 @@ export default function Footer() {
           </span>
         </div>
         <p className="mx-auto max-w-md text-sm text-muted">
-          DI pluginai, kurie atlieka rankų darbą už jus.
+          DI pluginai verslui ir UGC vaizdo įrašai Jūsų produktui.
         </p>
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted">
           <Link href="/#pluginai" className="transition-colors hover:text-ink">
             Pluginai
           </Link>
-          <a href="/naujienos" className="transition-colors hover:text-ink">
-            Naujienos
-          </a>
+          <Link href="/#ugc" className="transition-colors hover:text-ink">
+            UGC vaizdo įrašai
+          </Link>
         </nav>
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted">
           <a href="/privatumas" className="transition-colors hover:text-ink">

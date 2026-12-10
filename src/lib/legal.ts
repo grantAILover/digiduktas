@@ -19,4 +19,4 @@ export const OPERATOR = {
 } as const;
 
 // Paskutinio atnaujinimo data (rodoma dokumentų viršuje).
-export const LEGAL_UPDATED = "2026 m. lapkričio 9 d.";
+export const LEGAL_UPDATED = "2026 m. gruodžio 9 d.";
