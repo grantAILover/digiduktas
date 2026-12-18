@@ -67,6 +67,7 @@ export default async function Home() {
               {plugins.map((p) => (
                 <ProductCard key={p.slug} p={p} />
               ))}
+              <PluginCapabilities />
             </div>
           )}
 
@@ -83,6 +84,22 @@ export default async function Home() {
 
       {/* UGC vaizdo įrašai: pavyzdžiai kairėje, užsakymas dešinėje */}
       <UgcVideos defaultEmail={user?.email ?? undefined} />
+    </div>
+  );
+}
+
+function PluginCapabilities() {
+  return (
+    <div className="col-span-2 rounded-xl border border-line bg-surface p-6">
+      <h3 className="text-lg font-medium">Sukursime pluginą Jūsų darbui</h3>
+      <p className="mt-2 text-sm text-muted">
+        digiduktas kuria DI pluginus pagal poreikį. Beveik bet kokį pasikartojantį darbą
+        kompiuteriu galima atiduoti DI: Jūs aprašote, kaip jį darote dabar, o mes sukuriame
+        pluginą, kuris tai atlieka už Jus.
+      </p>
+      <a href="#naujas-pluginas" className="mt-4 inline-block text-sm font-medium text-brand hover:underline">
+        Aprašykite savo darbą →
+      </a>
     </div>
   );
 }
