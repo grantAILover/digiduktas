@@ -28,6 +28,7 @@ export default async function PluginuValdymasPage() {
     .from("products")
     .select("id, title, slug, price_cents, cover_image_url, status, created_at")
     .eq("seller_id", user.id)
+    .neq("status", "removed") // pašalinti (pvz. testiniai su užsakymais) nerodomi
     .order("created_at", { ascending: false });
 
   return (
